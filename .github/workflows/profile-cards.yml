@@ -96,6 +96,15 @@ jobs:
             profile/snake.svg?color_snake=#EE0000
             profile/snake-dark.svg?palette=github-dark&color_snake=#EE0000
 
+      # The public streak card is cached for 24h by the service and GitHub's image proxy,
+      # so it's fetched here and served from this repo. A failed or error card keeps the previous file.
+      - name: Contribution streak
+        continue-on-error: true
+        run: |
+          curl -fsSL --retry 3 -o /tmp/streak.svg \
+            "https://streak-stats.demolab.com/?user=${{ github.repository_owner }}&theme=transparent&hide_border=true&ring=EE0000&fire=EE0000&currStreakLabel=EE0000"
+          grep -q "Total Contributions" /tmp/streak.svg && mv /tmp/streak.svg profile/streak.svg
+
       - name: Commit cards
         run: |
           git config user.name "github-actions[bot]"

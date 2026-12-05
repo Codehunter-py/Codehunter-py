@@ -61,7 +61,7 @@ AI agents do real work on my projects, so I treat them like any other untrusted 
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com/?user=Codehunter-py&theme=transparent&hide_border=true&ring=EE0000&fire=EE0000&currStreakLabel=EE0000" alt="Contribution streak" />
+  <img src="./profile/streak.svg" alt="Contribution streak" />
 </p>
 
 ### 🤖 Agent tooling I work with
